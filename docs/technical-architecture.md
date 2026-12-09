@@ -53,9 +53,8 @@ StarterPlayer.StarterPlayerScripts
 ```
 
 > **Note on scope trimming for Vertical Slice v1**: Services belonging strictly to Phase 2+
-> (`BreedingService`, `AdminEventService`, durability/repair wear, Place A Ranch sync) and
-> Phase 3 (`Trade` escrow, Guild War) do not need to exist in the initial Vertical Slice v1
-> build.
+> (`BreedingService`, `AdminEventService`, Place A Ranch sync) and Phase 3 (`Trade` escrow,
+> Guild War) do not need to exist in the initial Vertical Slice v1 build.
 
 ## Provisional `ProfileStore` schema draft
 
@@ -69,8 +68,8 @@ return {
 	SchemaVersion = 1,
 	Level = 1,
 	XP = 0,
-	Coins = 0,
-	Gems = 0,
+	PStone = 0,                       -- In-game economy currency (P-Stone)
+	Gold = 0,                         -- Top-up / premium non-RNG currency (Gold)
 	PvPTokens = 0,
 	EventTokens = 0,
 
@@ -84,8 +83,8 @@ return {
 	},
 
 	-- Raw materials stack by (Id, IndexTier): { Id = "bone", Index = 2, N = 14 }
-	-- Crafted unique gear stores English attribute keys (+ optional long-term Wear/Durability):
-	-- { Uid = "g_991", Id = "bone_spear", Traits = { Durability = 13, Hardness = 12, Flexibility = 8, Sharpness = 10 }, RareTrait = nil }
+	-- Crafted unique gear stores English attribute keys and active Wear/Durability (breaks at 0, repairable while > 0):
+	-- { Uid = "g_991", Id = "bone_spear", Wear = { Cur = 100, Max = 100 }, Traits = { Durability = 13, Hardness = 12, Flexibility = 8, Sharpness = 10 }, RareTrait = nil }
 	Bag = {},
 	Bank = {},
 
@@ -100,7 +99,7 @@ return {
 		--     StatRoll = 1.35,       -- Natural wild variance (0.80 - 1.50)
 		--     G = "M",               -- "M" | "F"
 		--     Location = "Stable",   -- "Stable" | "Active" | "Breeding" | "TradeEscrow"
-		--     Mutations = {},        -- e.g., { Shiny = true, Weather = "Cosmic" }
+		--     Mutations = {},        -- e.g., { Shiny = true, Weather = { Cosmic = true, Storm = true } }
 		--     Mood = 100,
 		--     LastFed = 0,           -- os.time()
 		--     RecoverAt = 0,         -- os.time() recovery timestamp (0 = healthy)

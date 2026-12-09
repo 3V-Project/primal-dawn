@@ -12,7 +12,7 @@ to coexist cleanly:
 
 | `ZoneType` | Where it applies | Rules |
 |---|---|---|
-| `PvE` (`Safe`) | Dedicated PvE leveling islands (`01_Starter`, `02_FernForest`, and designated PvE mid-tier islands), **all island docks**, `99_EventIsle`, and Place A Private Ranch | Zero PvP. Safe onboarding, leveling, taming, banking, swapping dinos, and casual Dinodex progression. |
+| `PvE` (`Safe`) | Dedicated PvE leveling islands (`01_Starter`, `02_FernForest`, and designated PvE mid-tier islands), **`PvE` island docks**, `99_EventIsle`, and Place A Private Ranch | Zero PvP. Safe onboarding, leveling, taming, banking, swapping dinos, and casual Dinodex progression. |
 | `CoopRaidNoPvP` | `08_SkullRaid` (Giganotosaurus raid arena) and the active radius of live Colossal Dino spawns | Friendly fire is automatically disabled so all 12 server players cooperate against raid bosses without griefing. |
 | `LawlessPvPE` | Dedicated **Lawless (PvP&E)** islands (`docs/world-and-islands.md`) | Open PvP + PvE high-risk/high-reward zones. Entry requires **Level >= 12** (blocks invincible low-level alt mules). Hosts Supply Drops, Cargo Extraction gates, Bounty hunting, and future **Guild War** objectives. |
 
@@ -24,9 +24,9 @@ to coexist cleanly:
     clearer contract:
     - Casual and younger players level, tame, and farm safely on PvE islands (and Place A
       Ranch) without ever stumbling into surprise PvP.
-    - Competitive players enter Lawless islands knowing the entire island (outside its safe
-      landing Dock) is an active PvP&E arena with richer materials, Supply Drops, Cargo
-      Extraction tension, and `PvPTokens`.
+    - Competitive players enter Lawless islands knowing the entire island (including its
+      landing Dock, with **no Safe Zone**) is an active PvP&E arena with richer materials,
+      Supply Drops, Cargo Extraction tension, and `PvPTokens`.
 - **Long-term Guild War foundation (Phase 3 / post-v2)**:
   - Dedicated `LawlessPvPE` islands are explicitly designed to support **Guild War** in the
     long term (e.g., territory/ring control, contested extraction gates, guild supply drops,
@@ -37,8 +37,8 @@ to coexist cleanly:
 
 - **Level >= 12 entry gate**: Prevents throwaway Level-1 alt accounts from acting as loot
   mules or body-blockers.
-- **Safe landing Dock**: Island docks remain `PvE`/`Safe` so players can arrive, open the
-  Dock Menu, and depart without being spawn-camped on load.
+- **No Safe Zone on Lawless Docks**: `LawlessPvPE` island docks do **not** have a Safe Zone;
+  arriving players rely on **5-second Spawn Protection** (see below) to load in and orient.
 - **Non-Bounty level-gap guard (technical default)**: Limit non-Bounty open-world PvP
   engagement spread (e.g., **<= 8 levels**, revisited when Guild War launches so guild
   fights remain fair and clear).
@@ -58,6 +58,8 @@ to coexist cleanly:
     (`docs/economy-and-monetization.md`).
 - **What stays 100% safe**: All equipped gear (`Weapon`, `Tool`, `Head`, `Body`, `Shoes`)
   and everything stored in the **Bank** are never dropped.
+- **Open edge case (`1 <= N <= 3`)**: Small stacks where `math.floor(N * 0.3) == 0` are
+  tracked as an open balancing item under owner review (`docs/development-phase.md`).
 
 ### Combat-log penalty
 
@@ -73,5 +75,8 @@ to coexist cleanly:
 - **Victim cooldown (45 minutes)**: `PvPTokens` and Bounty increases enforce a 45-minute
   cooldown per `(killerUserId, victimUserId)` pair to prevent win-trading and alt-account
   token farming.
-- **Spawn protection (15 seconds)**: Players receive 15 seconds of PvP invulnerability upon
-  respawning at a Campfire or arriving at a Dock.
+- **Spawn protection (5 seconds)**: Players receive **5 seconds** of PvP invulnerability
+  upon respawning at a Campfire or arriving at a `LawlessPvPE` Dock. On dock arrival, the
+  5-second timer starts **after** `RequestStreamAroundAsync` completes so low-end mobile
+  devices are not killed during loading, and cancels immediately if the player attacks
+  first.

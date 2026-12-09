@@ -82,8 +82,9 @@ younger Roblox players:
 - **No massive skill trees** (e.g., 3,200 SP grids).
 - **No tedious survival micro-management meters**: Fatigue, Thirst, and Dirt are excluded.
   Players manage **HP and Stamina** only (`docs/combat-and-gear.md`).
-- **No permanent max-durability degradation on repair**: Gear experiences wear over time
-  (long-term durability/repair system), but repairing never permanently ruins an item
+- **No permanent max-durability degradation on repair**: Gear wears down with use and
+  **breaks permanently (destroyed/trash) if it reaches `0`**, but players can repair it
+  anytime while durability is `> 0` without permanently reducing its maximum durability
   (`docs/combat-and-gear.md`).
 
 ### Title and branding notes

@@ -40,7 +40,7 @@ Once code directories exist, area-specific implementation rules will live in nes
 | work on the 2-place world layout, island roster, Dock-only teleport travel, island borders, or concentric Area 1–5 rings | `docs/world-and-islands.md` |
 | design or build Place A (Private Ranch Island), its 7 zones, or compare Ranch hosting options | `docs/private-ranch.md` |
 | touch dinosaur kill drops, ARK-style torpor taming, Tame Efficiency, mounts, saddles, recovery, breeding, or mutations | `docs/dinosaurs-and-taming.md` |
-| touch player stamina, weapons, tools, 3-slot R6 armor, material attributes & stacking, Encyclopedia reverse recipes, or long-term durability/repair | `docs/combat-and-gear.md` |
+| touch player stamina, weapons, tools, 3-slot R6 armor, material attributes & stacking, Encyclopedia reverse recipes, or gear durability/repair | `docs/combat-and-gear.md` |
 | touch `ZoneType` rules, PvE leveling vs. Lawless PvP&E islands, 30% death drops, combat-log penalties, co-op raids, or long-term Guild War | `docs/pvp-and-zones.md` |
 | touch currencies, Gamepasses, `PolicyService` compliance, anti-paid-RNG rules, or `ProcessReceipt` | `docs/economy-and-monetization.md` |
 | work on live "Admin Abuse" events, cross-server event sync, staff RBAC, or audit logging | `docs/live-events-and-admin.md` |
@@ -54,8 +54,6 @@ Once code directories exist, area-specific implementation rules will live in nes
 ```text
 AGENTS.md                   Project-wide rules and docs index (this file)
 docs/                       Refined design decisions, invariants, and why — read via the index above
-proposal.md                 Historical brainstorming archive (superseded by docs/)
-xdlands-privot-analisis.md  Historical pivot analysis archive (superseded by docs/)
 ```
 
 > Roblox/Rojo source directories are not yet created; see `docs/technical-architecture.md`
@@ -69,15 +67,14 @@ xdlands-privot-analisis.md  Historical pivot analysis archive (superseded by doc
   the index above points to for what the task touches, and every doc those files send you
   to. A partial read, grep hit, or relying on memory is not reading it. When you report,
   name the docs you read in full.
-- **`docs/` is the source of truth over raw archives.** `proposal.md` and
-  `xdlands-privot-analisis.md` are retained only as historical brainstorming context;
-  resolve conflicts using `docs/`.
+- **`docs/` is the single source of truth.** Any earlier brainstorming notes outside `docs/`
+  are superseded; resolve conflicts using `docs/`.
 - **Record design decisions in `docs/`.** Any new decision made with the owner—what was
   chosen, what was rejected, and why—goes in `docs/`, one file per area, with a row in the
   index above. `AGENTS.md` says *what to do*; `docs/` says *why*.
 - **Respect deferred scope.** Features explicitly scoped to Phase 2 (Place A Private Ranch,
-  Durability/Repair wear, Live Events, Weather Mutations) or Phase 3+ (Player Trading,
-  Guild War) are deferred on purpose—do not build them unless the owner asks.
+  Live Events, Weather Mutations) or Phase 3+ (Player Trading, Guild War) are deferred on
+  purpose—do not build them unless the owner asks.
 - **Keep internal identifiers in English.** Code, config, and save keys use English (for
   example: `Durability`, `Hardness`, `Flexibility`, `Sharpness`); player-facing UI copy is
   localized (English + Indonesian).

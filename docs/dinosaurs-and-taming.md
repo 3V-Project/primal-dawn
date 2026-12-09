@@ -65,9 +65,10 @@ $$\text{FinalLv} = \min(\text{WildBaseLv} + \text{TameBonusLv},\; \text{SpeciesM
 
 - **Active limit**: Each player may deploy at most **1 `ActiveDino`** in the world at a
   time; all other owned dinosaurs remain safely in the Stable (or Ranch/Breeding).
-- **Cross-platform controls**: Mount movement reads `Humanoid.MoveDirection`, automatically
-  supporting PC WASD, mobile virtual thumbstick, and gamepad, paired with dedicated action
-  skill buttons on screen.
+- **Cross-platform controls**: Mount movement reads the rider's
+  `Player.Character.Humanoid.MoveDirection` (never adding a `Humanoid` to the dinosaur rig),
+  automatically supporting PC WASD, mobile virtual thumbstick, and gamepad, paired with
+  dedicated action skill buttons on screen.
 - **Distinct species roles**:
   - **Fast runner** (e.g., Raptor) for rapid island traversal.
   - **Fighter** (e.g., T-Rex, Carnotaurus, Spinosaurus) for high-Index combat and bosses.
@@ -105,5 +106,5 @@ $$\text{FinalLv} = \min(\text{WildBaseLv} + \text{TameBonusLv},\; \text{SpeciesM
   - Global weather cycles and live events apply temporary mutation traits to wild dinosaurs
     — **`Cosmic`**, **`Storm`**, **`Frost`**, and **`Ember`** — which can **stack** on a
     single dinosaur.
-- **Anti-paid-RNG boundary**: Neither Robux nor Gems may ever be spent to buy eggs, roll
+- **Anti-paid-RNG boundary**: Neither Robux nor `Gold` may ever be spent to buy eggs, roll
   shinies, or speed up RNG mutation outcomes (`docs/economy-and-monetization.md`).

@@ -37,8 +37,8 @@ pre-tested presets so events create memorable spectacle without breaking island 
 - **Owner**: May trigger **whitelisted event presets only**. Arbitrary `loadstring`
   execution and open production Command Bars are strictly banned.
 - **Moderators**: Scoped strictly to **Kick**, **TempBan** (mandatory reason string), and
-  **Mute / Unstuck**. Moderators have zero permissions to spawn items, currencies (`Coins`,
-  `Gems`), dinosaurs, or XP.
+  **Mute / Unstuck**. Moderators have zero permissions to spawn items, currencies (`P-Stone`,
+  `Gold`), dinosaurs, or XP.
 - **Audit logging**:
   - Every staff moderation action and live-event trigger is recorded in a batched audit log.
   - Logs are flushed either to a dedicated external proxy endpoint or to a daily rotated

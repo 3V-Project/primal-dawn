@@ -51,7 +51,8 @@ PvE, Cargo Extraction, Supply Drops, and the long-term foundation for Guild War;
 
 Every standard adventure island includes:
 - A landing **Dock** — the **sole teleport entry/exit point** for the island (hosts the Dock
-  Teleport Menu board; safe zone)
+  Teleport Menu board; `Safe` on `PvE` islands, open PvP with 5-second Spawn Protection on
+  `LawlessPvPE` islands; see `docs/pvp-and-zones.md`)
 - A **Campfire** (island respawn checkpoint)
 - 1 **NPC Outpost** (island quests + basic shop)
 - 3–5 **Wild Dino Spawn Zones**
@@ -103,8 +104,9 @@ mobile CPU/RAM load and create severe boat-fling, clipping, and speed-exploit su
 ## Concentric danger rings (`Area 1–5 = Index 1–5`)
 
 Adapted from *XDLands*, *ARK: Survival Evolved*, *Monster Hunter*, and *Tinkers' Construct*,
-each adventure island is structured into five concentric risk-reward zones moving from the
-outer coast toward the island's interior core:
+each adventure island (including `PvE` islands, where PvP simply remains disabled) is
+structured into five concentric risk-reward zones moving from the outer coast toward the
+island's interior core:
 
 - **Area 1 (Index 1 — Outer Ring)**:
   - Entry-level hazard for that island.

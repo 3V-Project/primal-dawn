@@ -3,7 +3,7 @@
 Player vitals (`HP` & `Stamina`), server-authoritative combat, weapon and tool progression,
 3-slot blocky R6 armor, the four-attribute material crafting system (with `(Id, IndexTier)`
 stacking and primary-slot inheritance), Encyclopedia reverse recipe lookup, and the
-long-term durability/repair wear system.
+durability/repair wear system (breaks at `0`, repairable while `> 0`).
 
 ## Player vitals (`HP` and `Stamina`)
 
@@ -87,7 +87,7 @@ four crafting attributes whose level scales with island tier and concentric dang
   or armor piece; supporting slots contribute quantity only.
 - **Rare craft-time trait**: Crafting a weapon or armor piece rolls a chance for **1 rare
   bonus trait** (scaling up in deeper Area rings). Like dinosaur shinies/mutations, this RNG
-  roll can **never** be bought or accelerated with Robux or `Gems`
+  roll can **never** be bought or accelerated with Robux or `Gold`
   (`docs/economy-and-monetization.md`).
 
 ### Attribute effects (Weapon vs. Armor)
@@ -103,17 +103,17 @@ four crafting attributes whose level scales with island tier and concentric dang
 > into weapon/armor stats will be locked during Vertical Slice v1 prototyping
 > (`docs/development-phase.md`).
 
-## Durability and repair (long-term wear system)
+## Durability and repair (active in v1)
 
-- Gear experiences **wear over time** as it is used in combat and gathering, creating a
-  healthy long-term `Coins` and material economy sink (`docs/economy-and-monetization.md`)
-  and making the `Durability` attribute meaningful.
-- **Repair without permanent decay**: Players repair worn gear using `Coins` (and/or basic
-  materials). Unlike XDLands, repairing **never permanently reduces an item's maximum
-  durability**.
-- **Scheduling**: Tracked as a **long-term system** (Phase 2 / v1.5+) so Vertical Slice v1
-  stays focused on validating the core gather → craft → tame → travel loop
-  (`docs/development-phase.md`).
+- Gear experiences **wear over time** (e.g., `100/100`) as it is used in combat and
+  gathering, creating a natural `P-Stone` and material economy sink
+  (`docs/economy-and-monetization.md`) and making the `Durability` attribute meaningful
+  from Vertical Slice v1.
+- **Breaks permanently at `0`**: If an item's durability reaches `0/100`, it is **destroyed
+  (trash)** and removed from the player's inventory/equip slot.
+- **Repairable while `> 0` (no permanent max-durability decay)**: Players can repair worn
+  gear using `P-Stone` (and/or basic materials) anytime before it reaches `0`. Unlike
+  XDLands, repairing **never permanently reduces an item's maximum durability**.
 
 ## Encyclopedia and reverse recipe lookup
 

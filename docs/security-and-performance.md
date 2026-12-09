@@ -54,7 +54,7 @@ invariants hold regardless of how code and tables are organized.
    - Server broadcasts compact position/state snapshots via `UnreliableRemoteEvent` at
      **4–5 Hz**.
    - Client instantiates pooled `Part` + `Motor6D` rigs and plays animations only for
-     dinosaurs within **<= 220 studs**.
+     dinosaurs visible within **<= 220 studs** (local visibility/frustum + distance culling).
 2. **Scoped `StreamingEnabled`**:
    - Islands use `ModelStreamingMode = Default` (never `Atomic` on a whole island, which
      triggers mobile OOM crashes).

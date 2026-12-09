@@ -55,7 +55,7 @@ new unlocks from session 1 through week 2+:
 3. **Retention (D1 >= 12–18%, D7 >= 4–6%)**: Offline 2–8 hour egg hatching, visible shiny
    pity, rotating weather mutations, and consistent weekend Roblox Events (*"Notify Me"*)
    for Admin Abuse sessions (`docs/live-events-and-admin.md`).
-4. **Social Multiplier**: **+10% XP and Coins bonus** when playing alongside friends in the
+4. **Social Multiplier**: **+10% XP and `P-Stone` bonus** when playing alongside friends in the
    same Place B server, backed by frictionless *Join Friend* support.
 
 ### Three 10-second viral clip moments (TikTok / YouTube Shorts)
