@@ -12,19 +12,32 @@ Dawn on 6–16 GB RAM mobile and PC devices.
   - Server services fire compact event payloads (or embed state flags inside the 8–10 Hz
     dinosaur `UnreliableRemoteEvent` snapshot), and `ClientVFXController` spawns effects
     locally only for observers within view range (`<= 400 studs`).
-- **Burst pooling over continuous emitters**:
-  - Store reusable VFX attachments and templates under `ReplicatedStorage/Assets/VFX`.
-  - Trigger one-shot impacts, sparks, and shatter bursts via `ParticleEmitter:Emit(count)`
-    on pooled attachments rather than creating and `Destroy()`ing parts per hit.
-- **Roblox engine `Highlight` hard cap (`<= 31` active globally)**:
-  - Roblox silently stops rendering `Highlight` instances beyond **31 active simultaneously**
-    across all devices (regardless of RAM).
-  - Never place permanent `Highlight` instances on wild dinosaurs, resource nodes, or dropped
-    loot. Reserve `Highlight` strictly for:
+- **Burst pooling over continuous emitters (`100/s` mobile cap)**:
+  - Store reusable VFX `Attachment`s and templates under `ReplicatedStorage/Assets/VFX`
+    (never rely on local `rbxasset://textures/vfxpreview/...` paths—upload every texture).
+  - Trigger one-shot impacts, sparks, **4×4 / 8×8 Flipbooks (`OneShot`)**, and shatter bursts
+    via `ParticleEmitter:Emit(count)` on pooled `Attachment`s (never exceed Roblox's
+    **100 particles/s** mobile per-emitter cap; layer emitters or size curves instead).
+  - For `Trail`s on pooled weapons/projectiles, call **`Trail:Clear()`** right after
+    teleporting or reassigning `CFrame` so streaks never span the map.
+- **Roblox engine `Highlight` hard cap (`<= 255` active per client)**:
+  - Roblox silently stops rendering `Highlight` instances beyond **255 simultaneous** per
+    client, and **disabled `Highlight`s still count toward that cap**. Adding/destroying
+    `Highlight`s also triggers geometry rebuild spikes, so **reuse and restyle** pooled
+    instances instead of spamming `Destroy()`.
+  - Never attach permanent `Highlight` instances to every wild dinosaur or resource node.
+    Reserve `Highlight` strictly for:
     1. Brief local hit-flash feedback (`~0.1s` pooled).
     2. Current soft aim-assist / Spyglass inspection target (`1` instance).
     3. Active **5-second Spawn Protection** indicator on players at `LawlessPvPE` docks/spawns
        (`<= 15` players max).
+- **Juice, Impact Frames & Trauma² Screen Shake (client-only)**:
+  - Layer **local Hitstop** (`0.04–0.1s` animation/speed pause) + **Impact Frame** (brief
+    `ColorCorrectionEffect` contrast/saturation flash + `BloomEffect` burst) on crits and
+    heavy dinosaur slams.
+  - Drive camera shake via **`trauma²`** summed sine waves (decaying in real time) applied
+    in `RenderPriority.Camera`, removing the offset before Roblox's default camera step and
+    re-applying after so camera aim never drifts.
 - **`Reduce VFX` accessibility & comfort setting**:
   - Provide a player-togglable **Reduce VFX** switch in Settings that halves burst particle
     counts, disables screen shake, and softens weather/event overlays without hiding
@@ -34,7 +47,7 @@ Dawn on 6–16 GB RAM mobile and PC devices.
 
 | Category | Effect | Trigger & Gameplay Purpose | Phase |
 |---|---|---|---|
-| **Combat & Gathering** | Weapon swing `Trail`, stylized blocky hit burst, brief local hitstop, resource harvest chips (wood/stone/bone) | Immediate melee/ranged hit confirmation and tactile gathering feel | v1 |
+| **Combat & Gathering** | Weapon swing `Trail` (`Trail:Clear()` on reuse), `4×4` Flipbook slash/impact bursts, squash & stretch projectiles, local Hitstop + Impact Frame (`ColorCorrectionEffect`), Trauma² shake, harvest chips | Immediate melee/ranged hit confirmation and tactile gathering feel | v1 |
 | **Gear Durability** | Warning crack sparks (`< 15%` durability) + **Gear Shatter burst** (`0/100`) | Clear visual warning before permanent gear destruction (`docs/combat-and-gear.md`) | v1 |
 | **Taming & Torpor** | Tranquilizer impact puff, unconscious dizzy/sleep (`Zzz`) loop on head bone, Tame Success burst | Distinguishes knocked-out taming targets from active/recovering dinosaurs (`docs/dinosaurs-and-taming.md`) | v1 |
 | **PvP Spawn Protection** | Translucent shield shimmer / pooled `Highlight` (`5 seconds`) | Unmistakable visual contract on `LawlessPvPE` docks (where no Safe Zone exists) that an arriving player is temporarily invulnerable (`docs/pvp-and-zones.md`) | v1 |

@@ -85,7 +85,7 @@ docs/                       Refined design decisions, invariants, and why — re
 - **Never violate hard invariants.** Forma + Blender stylized-blocky `MeshPart` pipeline &
   Classic R6 player avatars (`docs/game-identity.md`), zero `Humanoid` on wild/ranch
   dinosaurs and anti-dupe guards (`docs/security-and-performance.md`), client-only VFX &
-  `<= 31` `Highlight` budget (`docs/vfx-and-audio.md`), and `PolicyService` anti-paid-RNG
+  `<= 255` `Highlight` budget (`docs/vfx-and-audio.md`), and `PolicyService` anti-paid-RNG
   rules (`docs/economy-and-monetization.md`) are non-negotiable.
 - **Push back on a design decision you disagree with** instead of implementing it silently.
   Name the problem, explain what you would do instead and why, and let the owner make the

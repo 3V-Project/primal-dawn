@@ -49,7 +49,8 @@ ServerScriptService
 StarterPlayer.StarterPlayerScripts
 ├─ ClientDinoRenderer      (Pools & animates Skinned MeshPart+Bone rigs <= 400 studs + frustum culling)
 ├─ ClientMountController   (Player.Character.Humanoid.MoveDirection + mobile action buttons + flyer VFX)
-├─ ClientVFXController     (Client-only pooled ParticleEmitters/Trails, <= 31 Highlight guard, Reduce VFX toggle)
+├─ ClientVFXController     (Client-only pooled Flipbooks/Trails, Impact Frames, Trauma² shake, <= 255 Highlight guard, Reduce VFX)
+├─ ClientCutsceneController(Blender CameraBone + BindToRenderStep RenderPriority.Last + Marker VFX/SFX/FOV sync)
 ├─ ClientAudioController   (SoundGroups BGM/SFX_World/SFX_UI, biome/Area-5 crossfades, 3D positional SFX)
 └─ UIControllers           (CoreHUD, BagEquipUI, CraftRepairUI, DockFerryMapUI, KioskUI, EncyclopediaUI, TamingBillboardUI, ShopQuestUI, DeathModalUI, SettingsUI)
 ```
