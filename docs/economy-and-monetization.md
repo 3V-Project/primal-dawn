@@ -28,7 +28,7 @@ weapons, armor, or combat stats**:
 | **+Bag Capacity** | Expands Bag from 20 → 35 slots | Still subject to 30% per-stack PvP drop |
 | **+Dino Slots** | Expands Stable capacity from 5 → 20 dinos | Still limited to **1 `ActiveDino`** in world |
 | **Large Saddle** | +50% Saddle storage slots | Still subject to **30% per-stack PvP drop** (`docs/pvp-and-zones.md`) |
-| **Ranch VIP** | Expands Grid Decor cap from 250 → 500 + themes | Purely cosmetic on Place A |
+| **Ranch VIP** | Expands Grid Decor cap from 400 → 1,000 + themes | Purely cosmetic on Place A |
 
 ## Roblox `PolicyService` compliance
 

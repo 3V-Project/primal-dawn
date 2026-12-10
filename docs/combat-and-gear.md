@@ -18,9 +18,9 @@ durability/repair wear system (breaks at `0`, repairable while `> 0`).
 - **Server owns all truth**: Hit distance, attack angle / line-of-sight (LOS), attack
   cooldowns, stamina validation, damage calculation, torpor buildup, and death drops are
   computed exclusively on the server.
-- **Client owns feel**: Weapon swing animations, hitstop, particles, sound effects, and
-  mobile soft aim-assist targeting previews run on the client so combat feels responsive
-  even on high-latency mobile connections.
+- **Client owns feel**: Weapon swing animations, hitstop, pooled client particles, 3D sound
+  effects (`docs/vfx-and-audio.md`), and mobile soft aim-assist targeting previews run on
+  the client so combat feels responsive even on variable mobile network latency.
 
 ## Weapons (7 progression tiers)
 

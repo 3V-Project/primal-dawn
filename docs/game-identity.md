@@ -21,34 +21,46 @@ compliance rules for Primal Dawn on Roblox.
   leveling islands, fishing, gardening, ranch decorating) and competitive adventure/PvP
   players (dedicated Lawless PvP&E islands, Cargo Extraction, boss raids, and long-term
   Guild War).
-- **Hardware and server target**: Smooth, stable performance on low-end mobile devices
-  (2–3 GB RAM) with a hard cap of **12 players per server** in the Adventure World
-  (`docs/security-and-performance.md`).
+- **Hardware and server target**: High-clarity visuals, fluid multi-animation combat, and
+  stable frame rates on modern mobile and PC devices (**6–16 GB RAM**) with a hard cap of
+  **15 players per server** in the Adventure World (`docs/security-and-performance.md`).
 
-## Visual rules and avatar rig standard
+## Visual rules, 3D pipeline, and avatar rig standard
 
-### Hard blocky visual rule (owner-locked)
+### Stylized-blocky Forma + Blender `MeshPart` pipeline (owner-locked)
 
-- **100% classic blocky/stud Roblox `Part`s.** Every dinosaur, prop, weapon, armor piece,
-  and environment structure is built from Roblox `Part` primitives.
-- **Textures**: Use `MaterialVariant` for stud surfaces rather than applying hundreds of
-  `Texture` instances across part faces.
-- **Animation and attachment**:
-  - Use `Motor6D` joints for dinosaur rigs and animations.
-  - Use `WeldConstraint` for armor pieces and dinosaur saddles/storage chests, with
-    `Massless = true`, `CanCollide = false`, `CanTouch = false`, and `CanQuery = false`.
-- **Rejected**: Smooth Blender meshes and low-poly sculpted meshes are banned. Keeping the
-  game 100% native blocky `Part`s keeps the art direction unmistakable, cuts asset download
-  and memory overhead on low-end phones, and prevents third-party mesh copyright risks.
+- **Forma + Blender 3D pipeline**: All dinosaurs, weapons, tools, 3-slot R6 armor pieces,
+  buildings, landmarks, and environment props are authored as stylized blocky/planar
+  `MeshPart` assets via **Forma** (fast hard-surface / multi-part `.glb` blocking) and
+  **Blender** (organic beast shaping, UV/surfacing, armature rigging, and animation).
+- **Dinosaur art direction**: Chunky, sharp-planed stylized Roblox beast silhouettes
+  (comparable in bold planar facets, jaw/tooth chunkiness, and color-blocked readability to
+  modern Roblox beast transformations, **kept clean and natural without fantasy chains,
+  bandages, or excessive ornament clutter**). Saddles and storage chests attach separately
+  only when tamed/equipped.
+- **Surfacing and lighting**: Clean color-blocked textures / `SurfaceAppearance` paired with
+  `MaterialVariant` terrain/architecture slabs and modern atmospheric lighting
+  (`ShadowMap` / `Future`, `Atmosphere`, biome fog, and emissive accents).
+- **Rigging and attachment**:
+  - **Dinosaurs**: Skinned `MeshPart` + `Bone` rigs driven by `AnimationController` +
+    `Animator` (**zero `Humanoid`**), budgeted at **2,000–6,000 tris** and **25–40 bones**
+    per species so jaws, tails, wings, and `Attack 1–4` animations play smoothly.
+  - **Equipment & props**: `WeldConstraint` for R6 armor pieces and dinosaur saddles/storage
+    chests (`CollisionFidelity = Box`, `RenderFidelity = Automatic`, `Massless = true`,
+    `CanCollide = false`, `CanTouch = false`, `CanQuery = false`).
+- **Superseded rule**: The earliest pre-production draft restricted visuals to 100% raw
+  Roblox `Part` primitives + `Motor6D` for 2–3 GB phones; that constraint was superseded by
+  the Forma + Blender `MeshPart` pipeline once target hardware moved to 6–16 GB RAM devices.
 
-### Avatar rig standard (technical default)
+### Avatar rig standard (owner-locked)
 
-- **Classic R6** is the standard player avatar rig.
-- **Why R6 over R15**:
-  - Lowest part count per player character, saving CPU and memory on 2–3 GB RAM devices.
+- **Classic R6** is the locked player avatar rig.
+- **Why Classic R6**:
+  - Iconic classic Roblox silhouette contrasting cleanly against chunky skinned-mesh
+    dinosaurs.
   - Uniform hitboxes across players for fair PvP and predictable melee/ranged combat.
-  - Consistent attachment points for the 3-slot armor system (`Head`, `Body`, `Shoes`)
-    without clipping across varied R15 avatar bundles.
+  - Exact, consistent attachment dimensions for Forma + Blender 3-slot armor (`Head`,
+    `Body`, `Shoes`) without clipping across varied R15 avatar bundles.
 - **Accessory handling**: Default Roblox player avatar accessories are hidden automatically
   for any slot currently occupied by equipped armor.
 
@@ -61,14 +73,15 @@ Based on a direct scan of Roblox Discover (no exact conflict found for the early
   and real scientific species names (*Tyrannosaurus Rex*, *Velociraptor*, *Stegosaurus*,
   *Pteranodon*, *Spinosaurus*, *Ankylosaurus*, *Mammoth*, *Giganotosaurus*, etc.) are safe
   to use.
-- **Forbidden trademarked terms**: Never use `"Jurassic"`, `"ARK"`, `"Arise Crossover"`, or
-  fictional film dinosaur names (such as *Indominus Rex* or *Indoraptor*) in the game
-  title, description, tags, badges, or in-game UI.
-- **Original assets only**: All blocky dinosaur models, UI elements, sound effects, and
-  Luau scripts must be authored in-house or cleanly licensed. Never pull unverified free
-  models from the Roblox Toolbox—both to avoid stolen assets/DMCA takedowns and to prevent
-  injected backdoor scripts. Never copy third-party UI iconography (such as ARK engram icons);
-  keep crafting recipes simple (2–3 slots) with original UI styling.
+- **Forbidden trademarked terms**: Never use `"Jurassic"`, `"ARK"`, `"Arise Crossover"`,
+  `"Blox Fruits"`, or fictional film dinosaur names (such as *Indominus Rex* or
+  *Indoraptor*) in the game title, description, tags, badges, or in-game UI.
+- **Original assets only**: All Forma + Blender dinosaur/gear/environment meshes, animations,
+  VFX, UI elements, sound effects, and Luau scripts must be authored in-house or cleanly
+  licensed. Never pull unverified free models or ripped meshes from the Roblox Toolbox—both
+  to avoid stolen assets/DMCA takedowns and to prevent injected backdoor scripts. Never copy
+  third-party UI iconography (such as ARK engram icons); keep crafting recipes simple (2–3
+  slots) with original UI styling.
 
 ## Deliberately rejected complexity
 

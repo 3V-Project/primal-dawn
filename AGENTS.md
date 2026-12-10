@@ -1,16 +1,17 @@
 # Primal Dawn
 
-Roblox blocky dinosaur survival, ARK-style taming, concentric danger-ring progression
-(`Area 1–5 = Index 1–5`), and personal ranch-management game optimized for low-end mobile
-devices (2–3 GB RAM, max 12 players per Adventure World server).
+Roblox stylized-blocky dinosaur survival, ARK-style taming, concentric danger-ring
+progression (`Area 1–5 = Index 1–5`), and personal ranch-management game built for modern
+mobile and PC devices (6–16 GB RAM, max 15 players per Adventure World server).
 
-Core direction: 100% classic blocky/stud Roblox `Part` visuals with `MaterialVariant` and
-Classic R6 avatars (no Blender smooth/low-poly meshes), Dock-only teleport travel with local
-client transitions and bordered islands (no manual ocean boat physics), dedicated PvE
-leveling islands separated from Lawless (`LawlessPvPE`) islands (long-term Guild War
-foundation), four English-keyed material crafting attributes (`Durability`, `Hardness`,
-`Flexibility`, `Sharpness`) with `(Id, IndexTier)` stacking and primary-slot inheritance,
-and strict Roblox `PolicyService` compliance (zero paid random items).
+Core direction: Stylized blocky/planar 3D `MeshPart` assets authored via **Forma + Blender**
+(with Skinned `MeshPart` + `Bone` `AnimationController` dinosaur rigs and Classic R6 player
+avatars), Dock-only teleport travel with local client transitions and bordered islands (no
+manual ocean boat physics), dedicated PvE leveling islands separated from Lawless
+(`LawlessPvPE`) islands (long-term Guild War foundation), four English-keyed material
+crafting attributes (`Durability`, `Hardness`, `Flexibility`, `Sharpness`) with
+`(Id, IndexTier)` stacking and primary-slot inheritance, and strict Roblox `PolicyService`
+compliance (zero paid random items).
 
 Current phase: **pre-production / design refinement** (no Roblox codebase or live player
 profiles yet). Because Vertical Slice v1 implementation has not started, the Roblox Studio
@@ -36,7 +37,7 @@ Once code directories exist, area-specific implementation rules will live in nes
 
 | When you… | Read |
 |---|---|
-| check game vision, core loop, blocky visual rules, R6 rig standard, rejected complexity, or IP/copyright guardrails | `docs/game-identity.md` |
+| check game vision, core loop, Forma + Blender stylized-blocky visual rules, R6 rig standard, rejected complexity, or IP/copyright guardrails | `docs/game-identity.md` |
 | work on the 2-place world layout, island roster, Dock-only teleport travel, island borders, or concentric Area 1–5 rings | `docs/world-and-islands.md` |
 | design or build Place A (Private Ranch Island), its 7 zones, or compare Ranch hosting options | `docs/private-ranch.md` |
 | touch dinosaur kill drops, ARK-style torpor taming, Tame Efficiency, mounts, saddles, recovery, breeding, or mutations | `docs/dinosaurs-and-taming.md` |
@@ -45,7 +46,8 @@ Once code directories exist, area-specific implementation rules will live in nes
 | touch currencies, Gamepasses, `PolicyService` compliance, anti-paid-RNG rules, or `ProcessReceipt` | `docs/economy-and-monetization.md` |
 | work on live "Admin Abuse" events, cross-server event sync, staff RBAC, or audit logging | `docs/live-events-and-admin.md` |
 | review progression pacing, anti-tedium loops, Roblox discovery signals, viral hooks, or launch strategy | `docs/growth-and-retention.md` |
-| enforce anti-dupe invariants, low-end mobile optimization, kinematic anti-exploit, or operational telemetry | `docs/security-and-performance.md` |
+| work on client-side pooled VFX, `Highlight` limits, `SoundGroup` architecture, gameplay audio cues, or Reduce VFX settings | `docs/vfx-and-audio.md` |
+| enforce anti-dupe invariants, server/client performance budgets, kinematic anti-exploit, or operational telemetry | `docs/security-and-performance.md` |
 | inspect the provisional Roblox Studio layout, service boundaries, or draft ProfileStore schema | `docs/technical-architecture.md` |
 | check roadmap phases (v1 / v1.5 / v2), current stage, or open decisions to lock before implementation | `docs/development-phase.md` |
 
@@ -53,6 +55,7 @@ Once code directories exist, area-specific implementation rules will live in nes
 
 ```text
 AGENTS.md                   Project-wide rules and docs index (this file)
+TODO.md                     Vertical Slice v1 milestone walkthrough and execution checklist (M0–M7)
 docs/                       Refined design decisions, invariants, and why — read via the index above
 ```
 
@@ -78,10 +81,11 @@ docs/                       Refined design decisions, invariants, and why — re
 - **Keep internal identifiers in English.** Code, config, and save keys use English (for
   example: `Durability`, `Hardness`, `Flexibility`, `Sharpness`); player-facing UI copy is
   localized (English + Indonesian).
-- **Never violate hard invariants.** Blocky `Part`-only visuals (`docs/game-identity.md`),
-  zero `Humanoid` on wild/ranch dinosaurs and anti-dupe guards
-  (`docs/security-and-performance.md`), and `PolicyService` anti-paid-RNG rules
-  (`docs/economy-and-monetization.md`) are non-negotiable.
+- **Never violate hard invariants.** Forma + Blender stylized-blocky `MeshPart` pipeline &
+  Classic R6 player avatars (`docs/game-identity.md`), zero `Humanoid` on wild/ranch
+  dinosaurs and anti-dupe guards (`docs/security-and-performance.md`), client-only VFX &
+  `<= 31` `Highlight` budget (`docs/vfx-and-audio.md`), and `PolicyService` anti-paid-RNG
+  rules (`docs/economy-and-monetization.md`) are non-negotiable.
 - **Push back on a design decision you disagree with** instead of implementing it silently.
   Name the problem, explain what you would do instead and why, and let the owner make the
   final call; once they have, follow what they chose.

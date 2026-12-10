@@ -13,7 +13,7 @@ to coexist cleanly:
 | `ZoneType` | Where it applies | Rules |
 |---|---|---|
 | `PvE` (`Safe`) | Dedicated PvE leveling islands (`01_Starter`, `02_FernForest`, and designated PvE mid-tier islands), **`PvE` island docks**, `99_EventIsle`, and Place A Private Ranch | Zero PvP. Safe onboarding, leveling, taming, banking, swapping dinos, and casual Dinodex progression. |
-| `CoopRaidNoPvP` | `08_SkullRaid` (Giganotosaurus raid arena) and the active radius of live Colossal Dino spawns | Friendly fire is automatically disabled so all 12 server players cooperate against raid bosses without griefing. |
+| `CoopRaidNoPvP` | `08_SkullRaid` (Giganotosaurus raid arena) and the active radius of live Colossal Dino spawns | Friendly fire is automatically disabled so all 15 server players cooperate against raid bosses without griefing. |
 | `LawlessPvPE` | Dedicated **Lawless (PvP&E)** islands (`docs/world-and-islands.md`) | Open PvP + PvE high-risk/high-reward zones. Entry requires **Level >= 12** (blocks invincible low-level alt mules). Hosts Supply Drops, Cargo Extraction gates, Bounty hunting, and future **Guild War** objectives. |
 
 ## PvE Leveling vs. Lawless (PvP&E) islands (owner-locked)
@@ -77,6 +77,6 @@ to coexist cleanly:
   token farming.
 - **Spawn protection (5 seconds)**: Players receive **5 seconds** of PvP invulnerability
   upon respawning at a Campfire or arriving at a `LawlessPvPE` Dock. On dock arrival, the
-  5-second timer starts **after** `RequestStreamAroundAsync` completes so low-end mobile
-  devices are not killed during loading, and cancels immediately if the player attacks
-  first.
+  5-second timer starts **after** `RequestStreamAroundAsync` completes so arriving players
+  are never killed while island geometry is streaming in, and cancels immediately if the
+  player attacks first.

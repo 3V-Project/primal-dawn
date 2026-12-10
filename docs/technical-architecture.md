@@ -15,9 +15,9 @@ elements (manual boat physics, dropped rodeo minigame, and removed inland Telepo
 Workspace
 ├─ Islands
 │  ├─ 01_Starter ... 08_SkullRaid / 99_EventIsle
-│  │  ├─ Geometry          (Anchored blocky Parts, MaterialVariant slabs, ModelStreamingMode = Default)
+│  │  ├─ Geometry          (Anchored Forma+Blender MeshParts & MaterialVariant slabs, ModelStreamingMode = Default)
 │  │  ├─ BorderWall        (Physical/visual island perimeter boundary)
-│  │  ├─ Landmarks         (DockMenu / Teleport Point, Campfire — Atomic/Persistent, < 50 Parts)
+│  │  ├─ Landmarks         (DockMenu / Teleport Point, Campfire — Atomic/Persistent, < 100 parts/meshes)
 │  │  ├─ AreaRings         (Concentric Area 1..5 danger ring definitions)
 │  │  ├─ ResourceNodes     (Tree_*, Rock_*, Ore_* — respawn via task.delay)
 │  │  ├─ DinoSpawnZones    (Transparent parts with Species, IndexArea, MaxCount attributes)
@@ -25,8 +25,8 @@ Workspace
 └─ WildDinoAnchors         (Optional lightweight position anchors; 3D rigs rendered client-side)
 
 ReplicatedStorage
-├─ Config                  (ModuleScripts: Items, Dinos, Islands, Quests, Gamepasses, AdminPresets)
-├─ Assets                  (Part+Motor6D models: DinoRigs, ArmorR6, Weapons, Materials, TravelVessels)
+├─ Config                  (ModuleScripts: Items, Dinos, Islands, Quests, Sounds, Gamepasses, AdminPresets)
+├─ Assets                  (Forma+Blender MeshParts & Skinned Bone DinoRigs, ArmorR6, Weapons, VFX, TravelVessels)
 ├─ Remotes                 (RemoteEvent, RemoteFunction, UnreliableRemoteEvent for dino snapshots)
 └─ Shared                  (InventoryUtil, StatFormula, ZoneUtil, SchemaMigrator)
 
@@ -37,7 +37,7 @@ ServerScriptService
 │  ├─ InventoryService     (Bag, Bank, Equip, synchronous 1-tick mutations, Dock Kiosk transfers)
 │  ├─ ZoneService          (ZoneType PvE / LawlessPvPE / CoopRaidNoPvP, Area 1–5 Index, border clamp, RequestStreamAroundAsync)
 │  ├─ DockTravelService    (Dock Menu teleport point validation, UnlockedIslands check, PivotTo / Place B <-> Place A)
-│  ├─ DinoSimService       (Humanoid-free Luau AI tables, 60–80 active cap, 4–5 Hz snapshots)
+│  ├─ DinoSimService       (Humanoid-free Luau AI tables, 90–120 active cap, 8–10 Hz snapshots)
 │  ├─ TameService          (Passive & ARK Torpor/Kibble/Narcotic taming, Tame Eff, 2-min ownership lock)
 │  ├─ PetService           (1 ActiveDino, Stable, RecoverAt, Saddle storage)
 │  ├─ BreedingService      (Offline os.time() HatchAt & GrowAt, Shiny Pity & Mutations)
@@ -47,8 +47,10 @@ ServerScriptService
 │  └─ MonetizationService  (Gamepasses + idempotent ProcessReceipt + 30s Runtime Kill-Switch)
 
 StarterPlayer.StarterPlayerScripts
-├─ ClientDinoRenderer      (Pools & animates Part+Motor6D dino rigs from snapshots <= 220 studs)
-├─ ClientMountController   (Humanoid.MoveDirection + mobile action buttons + flyer stamina VFX)
+├─ ClientDinoRenderer      (Pools & animates Skinned MeshPart+Bone rigs <= 400 studs + frustum culling)
+├─ ClientMountController   (Player.Character.Humanoid.MoveDirection + mobile action buttons + flyer VFX)
+├─ ClientVFXController     (Client-only pooled ParticleEmitters/Trails, <= 31 Highlight guard, Reduce VFX toggle)
+├─ ClientAudioController   (SoundGroups BGM/SFX_World/SFX_UI, biome/Area-5 crossfades, 3D positional SFX)
 └─ UIControllers           (HUD + Stamina, Dock Kiosk, Dock Teleport Menu, Encyclopedia/Dinodex, Map, Taming UI)
 ```
 
@@ -124,7 +126,7 @@ return {
 		-- [eggUid] = { S = "stego", ParentA = uuid1, ParentB = uuid2, HatchAt = 0 }
 	},
 	RanchDecor = {
-		-- Hard cap: 250 (free) / 500 (VIP); compact tuple: { id, gx, gy, gz, rot }
+		-- Hard cap: 400 (free) / 1000 (VIP); compact tuple: { id, gx, gy, gz, rot }
 	},
 
 	Quests = { Daily = {}, Weekly = {} },

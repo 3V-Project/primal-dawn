@@ -6,7 +6,8 @@ anti-boredom mechanics, Roblox Home Recommendations optimization, and phased lau
 ## Progression pacing curve
 
 Designed so players experience immediate momentum within one minute and a steady cadence of
-new unlocks from session 1 through week 2+:
+new unlocks from session 1 through week 2+ *(note: Ranch access and offline Egg hatching
+below activate once Phase 2 / v1.5 launches; see `docs/development-phase.md`)*:
 
 | Stage | Cumulative Time | Concrete Player Milestone ("Hook") |
 |---|---|---|
@@ -71,5 +72,6 @@ new unlocks from session 1 through week 2+:
 
 - Soft-launch **Vertical Slice v1** with **English and Indonesian** localization from day
   one.
-- **Hold major ad spend** until Day-1 retention and real-device FPS/RAM telemetry on 2–3 GB
-  RAM mobile phones are proven stable (`docs/security-and-performance.md`).
+- **Hold major ad spend** until Day-1 retention and real-device FPS/memory telemetry across
+  target 6–16 GB RAM mobile and PC devices are proven stable
+  (`docs/security-and-performance.md`).

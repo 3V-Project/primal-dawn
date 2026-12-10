@@ -7,12 +7,12 @@ borders, and concentric `Area 1–5` danger rings.
 
 Primal Dawn splits gameplay across two Roblox places:
 
-- **Place B — Adventure World (Start Place, max 12 players/server)**:
+- **Place B — Adventure World (Start Place, max 15 players/server)**:
   - Set as the **Start Place** so Roblox's native *Join Friend* / `FollowUserId` works out of
     the box and new players land directly on Starter Beach with zero extra loading screens
     (`docs/growth-and-retention.md`).
-  - Runs with `StreamingEnabled` active to stay within 2–3 GB RAM mobile budgets
-    (`docs/security-and-performance.md`).
+  - Runs with `StreamingEnabled` active so rich 8,000–12,000-object islands stream smoothly
+    across 6–16 GB RAM mobile and PC devices (`docs/security-and-performance.md`).
 - **Place A — Private Ranch Island (Sub-Place)**:
   - Kid-friendly, combat-free, PvP-free personal sanctuary accessed from island docks once
     unlocked (`docs/private-ranch.md`).
@@ -96,10 +96,10 @@ mobile CPU/RAM load and create severe boat-fling, clipping, and speed-exploit su
      input), holds the character, calls `player:RequestStreamAroundAsync(targetPos, timeout)`,
      and moves the player to the destination dock via `PivotTo` (intra-Place B) or
      `TeleportAsync` (Place B ↔ Place A).
-- **Island borders**: Every island is enclosed by a physical/visual border wall so low-end
-  devices never render or simulate open ocean traversal (~60% reduction in CPU/RAM and
-  exploit surface compared to open-ocean boat physics) and players cannot walk, swim, or fly
-  between islands outside the Dock teleport system.
+- **Island borders**: Every island is enclosed by a physical/visual border wall so servers
+  and clients never simulate open-ocean boat traversal (~60% reduction in server physics load
+  and exploit surface compared to open-ocean boat physics) and players cannot walk, swim, or
+  fly between islands outside the Dock teleport system.
 
 ## Concentric danger rings (`Area 1–5 = Index 1–5`)
 

@@ -76,11 +76,11 @@ $$\text{FinalLv} = \min(\text{WildBaseLv} + \text{TameBonusLv},\; \text{SpeciesM
     moving past or attacking them (`docs/growth-and-retention.md`).
   - **Flyer** (e.g., Pteranodon) constrained within island borders and storm/altitude limits.
   - **Aquatic swimmer** (e.g., Plesiosaurus, Sarcosuchus) for coastal/lagoon zones.
-- **Blocky saddle & storage attachments**: Saddles and storage chests attach to the
-  dinosaur's back as blocky `Part` models via `WeldConstraint` (`Massless = true`,
-  `CanCollide = false`, `CanTouch = false`, `CanQuery = false`). Items placed inside the
-  saddle travel with the mount (subject to PvP drop rules on `LawlessPvPE` islands; see
-  `docs/pvp-and-zones.md`).
+- **Stylized-blocky saddle & storage attachments**: Saddles and storage chests (authored as
+  Forma + Blender `MeshPart`s) attach to the dinosaur's back bone/anchor via
+  `WeldConstraint` (`CollisionFidelity = Box`, `Massless = true`, `CanCollide = false`,
+  `CanTouch = false`, `CanQuery = false`). Items placed inside the saddle travel with the
+  mount (subject to PvP drop rules on `LawlessPvPE` islands; see `docs/pvp-and-zones.md`).
 
 ## Knockout recovery (zero permadeath)
 

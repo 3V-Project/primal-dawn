@@ -1,11 +1,12 @@
 # Security, anti-dupe invariants, performance, and observability
 
-Non-negotiable engineering invariants covering data integrity, anti-duplication, low-end
-mobile performance (2–3 GB RAM), kinematic anti-exploit checks, and operational telemetry.
-Unlike the provisional folder layout and schema in `docs/technical-architecture.md`, these
-invariants hold regardless of how code and tables are organized.
+Non-negotiable engineering invariants covering data integrity, anti-duplication, server and
+client performance budgets (6–16 GB RAM modern mobile & PC target, 15-player servers),
+kinematic anti-exploit checks, and operational telemetry. Unlike the provisional folder
+layout and schema in `docs/technical-architecture.md`, these invariants hold regardless of
+how code and tables are organized.
 
-## Seven layers of anti-dupe and data integrity
+## Eight layers of anti-dupe and data integrity
 
 1. **Safe cross-place teleport sequence**:
    - Lock `PlayerState = "Teleporting"` (reject all inventory, bank, craft, and pet
@@ -45,36 +46,40 @@ invariants hold regardless of how code and tables are organized.
      `(Id, IndexTier)` (`docs/combat-and-gear.md`) so the 20–35 slot Bag and `ProfileStore`
      JSON stay strictly bounded.
 
-## Six layers of anti-lag (2–3 GB RAM mobile target)
+## Six layers of server & client performance (6–16 GB RAM target)
 
-1. **Ban `Humanoid` on wild and Ranch dinosaurs**:
-   - Server simulates all dinosaur AI in pure Luau state tables: max **60–80 active wild
-     dinosaurs per server**, sleeping automatically when no player is within **250 studs**,
-     ticking at **0.25–0.5 seconds**.
+1. **Ban `Humanoid` on wild and Ranch dinosaurs (Roblox server CPU guard)**:
+   - Server simulates all dinosaur AI in pure Luau state tables: max **90–120 active wild
+     dinosaurs per server**, sleeping automatically when no player is within **450 studs**,
+     ticking at **0.15–0.25 seconds**.
    - Server broadcasts compact position/state snapshots via `UnreliableRemoteEvent` at
-     **4–5 Hz**.
-   - Client instantiates pooled `Part` + `Motor6D` rigs and plays animations only for
-     dinosaurs visible within **<= 220 studs** (local visibility/frustum + distance culling).
+     **8–10 Hz** with smooth client interpolation.
+   - Client instantiates pooled Skinned `MeshPart` + `Bone` (`AnimationController` +
+     `Animator`) rigs (`2,000–6,000 tris`, `25–40 bones`) and plays animations only for
+     dinosaurs visible within **<= 400 studs** (local visibility/frustum + distance culling,
+     pausing `Animator` tracks beyond range).
 2. **Scoped `StreamingEnabled`**:
-   - Islands use `ModelStreamingMode = Default` (never `Atomic` on a whole island, which
-     triggers mobile OOM crashes).
-   - Use `Atomic` / `Persistent` only for tiny landmarks (**< 50 parts**), such as the Dock
-     teleport point and island Campfires.
+   - Islands use `ModelStreamingMode = Default` (never `Atomic` on a whole island).
+   - Use `Atomic` / `Persistent` only for compact critical landmarks (**< 100 parts/meshes**),
+     such as the Dock teleport point and island Campfires.
    - Before intra-place `PivotTo` island travel, hold the player character and call
      `player:RequestStreamAroundAsync(targetPos, timeout)`.
-3. **Static part and texture budget**:
-   - Hard cap of **<= 2,500 static parts per island**.
-   - Build terrain and structures from large blocky slabs with `MaterialVariant` stud
-     surfaces instead of placing hundreds of `Texture` instances across six part faces.
+3. **Island geometry, `MeshPart`, and lighting budget**:
+   - Target budget of **8,000–12,000 static parts / Forma+Blender `MeshPart`s per island**
+     with `RenderFidelity = Automatic`.
+   - Pair clean color-blocked textures / `SurfaceAppearance` and `MaterialVariant` slabs
+     with atmospheric lighting (`ShadowMap` / `Future`, `Atmosphere`, biome fog, and
+     emissive accents) rather than spamming hundreds of per-face `Texture` instances.
 4. **Lightweight physics flags**:
-   - Every decorative prop, armor piece, and dinosaur saddle/chest part must set
-     `Massless = true`, `CanCollide = false`, `CanTouch = false`, and `CanQuery = false`.
+   - Every non-colliding decorative prop, R6 armor piece, and dinosaur saddle/chest
+     `MeshPart` must set `CollisionFidelity = Box`, `Massless = true`, `CanCollide = false`,
+     `CanTouch = false`, and `CanQuery = false`.
 5. **Event- and timestamp-driven timers (no polling loops)**:
    - Resource node respawns use `task.delay`.
    - Egg hatching (`HatchAt`), baby growth (`GrowAt`), and dinosaur knockout recovery
      (`RecoverAt`) compute elapsed time via `os.time()` deltas.
-6. **Small server cap**:
-   - Adventure World (Place B) is capped at **12 players per server**.
+6. **Focused server cap**:
+   - Adventure World (Place B) is capped at **15 players per server**.
 
 ## Kinematic anti-exploit and observability
 
