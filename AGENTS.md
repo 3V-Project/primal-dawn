@@ -46,6 +46,7 @@ Once code directories exist, area-specific implementation rules will live in nes
 | touch currencies, Gamepasses, `PolicyService` compliance, anti-paid-RNG rules, or `ProcessReceipt` | `docs/economy-and-monetization.md` |
 | work on live "Admin Abuse" events, cross-server event sync, staff RBAC, or audit logging | `docs/live-events-and-admin.md` |
 | review progression pacing, anti-tedium loops, Roblox discovery signals, viral hooks, or launch strategy | `docs/growth-and-retention.md` |
+| build or modify the Core HUD, 3D billboards, full menu panels, mobile touch controls, or Ferry travel/death modals | `docs/ui-and-ux.md` |
 | work on client-side pooled VFX, `Highlight` limits, `SoundGroup` architecture, gameplay audio cues, or Reduce VFX settings | `docs/vfx-and-audio.md` |
 | enforce anti-dupe invariants, server/client performance budgets, kinematic anti-exploit, or operational telemetry | `docs/security-and-performance.md` |
 | inspect the provisional Roblox Studio layout, service boundaries, or draft ProfileStore schema | `docs/technical-architecture.md` |

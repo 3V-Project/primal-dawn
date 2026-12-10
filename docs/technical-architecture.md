@@ -26,7 +26,7 @@ Workspace
 
 ReplicatedStorage
 ├─ Config                  (ModuleScripts: Items, Dinos, Islands, Quests, Sounds, Gamepasses, AdminPresets)
-├─ Assets                  (Forma+Blender MeshParts & Skinned Bone DinoRigs, ArmorR6, Weapons, VFX, TravelVessels)
+├─ Assets                  (Forma+Blender MeshParts: DinoRigs, Saddles, ArmorR6, Weapons, Tools, TravelVessels, Stations, Nodes, Props, VFX)
 ├─ Remotes                 (RemoteEvent, RemoteFunction, UnreliableRemoteEvent for dino snapshots)
 └─ Shared                  (InventoryUtil, StatFormula, ZoneUtil, SchemaMigrator)
 
@@ -51,7 +51,7 @@ StarterPlayer.StarterPlayerScripts
 ├─ ClientMountController   (Player.Character.Humanoid.MoveDirection + mobile action buttons + flyer VFX)
 ├─ ClientVFXController     (Client-only pooled ParticleEmitters/Trails, <= 31 Highlight guard, Reduce VFX toggle)
 ├─ ClientAudioController   (SoundGroups BGM/SFX_World/SFX_UI, biome/Area-5 crossfades, 3D positional SFX)
-└─ UIControllers           (HUD + Stamina, Dock Kiosk, Dock Teleport Menu, Encyclopedia/Dinodex, Map, Taming UI)
+└─ UIControllers           (CoreHUD, BagEquipUI, CraftRepairUI, DockFerryMapUI, KioskUI, EncyclopediaUI, TamingBillboardUI, ShopQuestUI, DeathModalUI, SettingsUI)
 ```
 
 > **Note on scope trimming for Vertical Slice v1**: Services belonging strictly to Phase 2+
