@@ -77,7 +77,7 @@ center:
      and Passive Tame feeding; color-coded floating numbers for Normal Damage, Crit
      (`Sharpness`), and Torpor buildup.
 
-## Layer 3 — Full Menu & Modal Suite (completed in M5)
+## Layer 3 — Full Menu & Modal Suite (completed in M6)
 
 1. **Bag & R6 Character Equipment Panel**:
    - 20-slot Bag grid (35 with Gamepass) showing `(Id, IndexTier)` stack badges, category

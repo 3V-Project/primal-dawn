@@ -56,7 +56,7 @@ Once code directories exist, area-specific implementation rules will live in nes
 
 ```text
 AGENTS.md                   Project-wide rules and docs index (this file)
-TODO.md                     Vertical Slice v1 milestone walkthrough and execution checklist (M0–M7)
+TODO.md                     Vertical Slice v1 milestone walkthrough and execution checklist (M0–M8)
 docs/                       Refined design decisions, invariants, and why — read via the index above
 ```
 
